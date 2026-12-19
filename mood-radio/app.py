@@ -60,6 +60,7 @@ def save():
 @app.route("/saved")
 def saved():
 	conn = sqlite3.connect("saved.db")
+	conn.execute("CREATE TABLE IF NOT EXISTS saved(id INTEGER PRIMARY KEY, name TEXT)")
 	rows = conn.execute("SELECT name FROM saved").fetchall()
 	conn.close()
 	html ="<h1>Saved songs</h1>"
