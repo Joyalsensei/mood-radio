@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request
 import requests
-import sqlite3 
+import psycopg2
 from markupsafe import escape
 import os
 from dotenv import load_dotenv
@@ -49,19 +49,24 @@ def songs():
 @app.route("/save", methods=["POST"])
 def save():
 	name = request.form.get("name","")
-	conn = sqlite3.connect("saved.db")
-	conn.execute("CREATE TABLE IF NOT EXISTS saved (id INTEGER PRIMARY KEY, name TEXT)")
-	conn.execute("INSERT INTO saved (name) VALUES (?)", (name,))
+	conn = psycopg2.connect(os.getenv("DATABASE_URL"))
+	cur = conn.cursor()
+	cur.execute("CREATE TABLE IF NOT EXISTS saved (id SERIAL PRIMARY KEY, name TEXT)")
+	cur.execute("INSERT INTO saved(name) VALUES (%s)", (name,))
 	conn.commit()
+	cur.close()
 	conn.close()
 	return '<a href="/">Back</a>'
 
 
 @app.route("/saved")
 def saved():
-	conn = sqlite3.connect("saved.db")
-	conn.execute("CREATE TABLE IF NOT EXISTS saved(id INTEGER PRIMARY KEY, name TEXT)")
-	rows = conn.execute("SELECT name FROM saved").fetchall()
+	conn = psycopg2.connect(os.getenv("DATABASE_URL"))
+	cur.conn.cursor()
+	cur.execute("CREATE TABLE IF NOT EXISTS saved (id SERIAL PRIMARY KEY, name TEXT)")
+	cur.execute("SELECT name FROM saved")
+	rows = cur.fetchall()
+	cur.close()
 	conn.close()
 	html ="<h1>Saved songs</h1>"
 	for row in rows:
