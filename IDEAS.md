@@ -9,7 +9,7 @@ Finish and ship before starting the next one.
    - Folder: `mood-radio/`
    - Why: music + AI + APIs + SQL. Small, can finish in about 4 weeks.
    - Learn: calling an AI model, a free music API (iTunes Search), SQL table, simple JavaScript.
-   - Status: in progress. Works end to end: mood gives 5 real matching songs with previews, Save works. README done. Next: live link, then demo note.
+   - Status: **shipped**. Live: https://mood-radio.onrender.com. Code: https://github.com/Joyalsensei/mood-radio. Next project: pick one from the queue.
    - Future idea: a "mood map" like the movie map on reelipse.com — pick a song or artist and see similar ones connected as a graph (nodes and links).
 
 ## Queued (do not start yet)

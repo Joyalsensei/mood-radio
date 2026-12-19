@@ -1,6 +1,6 @@
 # Mood Radio — plan
 
-Updated: 17 Dec 2026
+Updated: 19 Dec 2026
 
 ## Done
 
@@ -10,21 +10,18 @@ Updated: 17 Dec 2026
 - `.env` holds `GROQ_API_KEY`; `load_dotenv()` loads it; `.gitignore` keeps `.env`, `.venv/`, `saved.db` out of git.
 - `MOOD_WORDS` removed.
 - Browser test passed: "happy" gives matching songs, audio plays, Save works, Saved lists the song.
-- `README.md` updated (what it does, how it runs, `.env`).
+- `README.md` updated (what it does, how it works, run steps, live link, demo note, hosting).
+- Always show 5 songs: prompt asks for 7 picks, `shown` counter in `songs()` stops at 5. Test: "happy" gave 5 audio + 5 Save buttons.
+- `requirements.txt` added (flask, requests, python-dotenv, gunicorn).
+- Code pushed to GitHub: https://github.com/Joyalsensei/mood-radio (first commit blocked once: chat log had the old key; chat log removed from git).
+- Live on Render: https://mood-radio.onrender.com. Tested: `/` gives 200, `POST /songs` with "happy" gives 5 songs.
 
-## Current step
+## Done — shipped
 
-Ship it: get a live link, add it to README, write a short demo note.
-
-## Next action
-
-1. Pick a host (render.com or pythonanywhere free tier, ask the user first).
-2. Put the app live and check `/songs` on the live link.
-3. Add the live link to `README.md`.
-4. Write a short demo note (3-4 lines: what to type, what to expect).
-
-Done: always show 5 songs. Prompt asks for 7 picks, `shown` counter in `songs()` stops at 5. Test: "happy" gave 5 audio + 5 Save buttons.
+Mood Radio is live. Next projects are in `IDEAS.md`.
 
 ## Later
 
 - Mood map (graph of similar songs/artists) is parked in `IDEAS.md`.
+- Make a new Groq key before sharing the app widely (old key was seen in chat).
+- On Render free plan `saved.db` can reset on restart. A real database would fix that.
