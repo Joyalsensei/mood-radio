@@ -12,7 +12,7 @@ def pick_songs(mood):
 	url = "https://api.groq.com/openai/v1/chat/completions"
 	headers = {"Authorization": "Bearer " + os.getenv("GROQ_API_KEY", "")}
 	prompt = 'Pick 7 real songs that fit the mood "' + mood + '". Give one song per line in the form: Song Title - Artist. No numbers, no extra text.'
-	body = {"model": "openai/gpt-oss-20b", "messages": [{"role": "user", "content": prompt}], "max_tokens": 400}
+	body = {"model": "openai/gpt-oss-20b", "messages": [{"role": "user", "content": prompt}], "max_tokens": 1500}
 	data = requests.post(url, headers=headers, json=body).json()
 	lines = data["choices"][0]["message"]["content"].strip().splitlines()
 	return [line.strip() for line in lines if line.strip()]
