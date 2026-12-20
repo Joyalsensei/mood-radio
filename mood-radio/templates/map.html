@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Artist Map</title>
+	<link rel="stylesheet" href="/static/style.css">
+	<script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+	<h1>Artist Similarity Map</h1>
+	<a href="/">Back</a><br><br>
+
+	<input type="text" id="artistInput" placeholder="Enter Artist">
+	<button onclick="loadMap()">Explore</button><br><br>
+	<audio id="player" controls></audio>
+
+		<div id="mynetwork" style="width:100%; height: 500px; border: 1px solid #ccc; margin-top: 10px;">
+		</div>
+
+		<script>
+			let network = null;
+
+			async function loadMap() {
+				const q = document.getElementById("artistInput").value;
+				if (!q) return;
+
+				const response = await fetch(`/api/similar?q=${encodeURIComponent(q)}`);
+				if (!response.ok) return;
+				const data = await response.json();
+
+				const nodes = new vis.DataSet(data.nodes);
+				const edges = new vis.DataSet(data.edges);
+
+			    const container = document.getElementById("mynetwork");
+			    network = new vis.Network(container, { nodes, edges}, {});
+
+			    network.on("click", function (params) {
+			    	if (params.nodes.length > 0) {
+			    		const node = nodes.get(params.nodes[0]);
+			    		if (node.preview) {
+			    			const player = document.getElementById("player");
+			    			player.src = node.preview;
+			    			player.play();
+			    		}
+			    	}
+			    });
+			}
+		</script>
+</body>
+</html>

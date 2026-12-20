@@ -1,0 +1,12 @@
+body {
+	font-family: sans-serif;
+	background: radial-gradient(#333, #000);
+	color: #eee;
+	text-align: center;
+	padding: 40px;
+}
+
+input, button {
+	font-size: 18px;
+	padding: 8px 12px;
+}
